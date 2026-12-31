@@ -1,6 +1,7 @@
 # import fast API
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import FileResponse
+from pathlib import Path
 
 # import register routes
 from app.register_routes import register_routes
@@ -11,10 +12,10 @@ register_routes(app) # app-টা পাঠানো হলো, যেন সব
     
 # পুরো flow GET /test → app → test_router → function() → response
 
-@app.get("/hello")
-async def hello():
-    return FileResponse(
-        path="sample.pdf",                  # কোন file পাঠাবো
-        filename="download_sample.pdf",     # user কোন নামে পাবে
-        media_type = "application/pdf"      # file-এর type
-    )
+@app.get("/set-cookie")
+async def setCookie(response: Response):
+    response.set_cookie(key='token', value='123456')
+    return {
+        "msg": "Cookie set"
+    }
+    
