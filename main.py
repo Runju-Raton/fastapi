@@ -31,3 +31,30 @@ async def getCookie(request: Request):
         "token": request.cookies.get('token'),
         "msg": "Cookie get successful"
     }
+
+"""
+# delete cookie
+@app.get("/logout")
+async def logout(response: Response):
+    response.delete_cookie(key="access_token")
+    return {"message": "Logged out"}
+
+"""
+
+"""
+standard format of cookie
+@app.post("/login")
+async def login(response: Response):
+    token = "your_jwt_or_session_token"
+    
+    response.set_cookie(
+        key="access_token",
+        value=token,
+        max_age=3600,          # 1 hour (second-e)
+        path="/",              # Puro site-e kaj korbe, আপনি যদি চান একটি cookie শুধু admin প্যানেলের API-গুলোতেই যাক, অন্য কোথাও না যাক, তখন আপনি path="/admin" দেবেন । মনে রাখবেন: যে path দিয়ে cookie সেট করবেন, delete_cookie() করার সময়ও ঠিক সেই একই path দিতে হবে, নাহলে cookie ডিলিট হবে না।
+        httponly=True,         # JS (document.cookie) porte parbe na (XSS protection)
+        secure=True,           # Shudhu HTTPS-e jabe (Production-e must)
+        samesite="lax",        # CSRF protection (Frontend/Backend alada domain hole "none" hobe but secure True tokhon compulsory)
+    )
+    return {"message": "Login successful"}
+"""
